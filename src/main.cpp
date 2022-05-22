@@ -1,8 +1,14 @@
 #include <SFML/Graphics.hpp>
+#include <SFML/Graphics/RenderWindow.hpp>
+#include <iterator>
 #include <vector>
 #include <algorithm>
 #include <random>
+#include <thread>
 #include "Point.h"
+#include "Sort.h"
+#include "Render.h"
+#include "common.h"
 
 using namespace sf;
 using namespace std;
@@ -16,7 +22,7 @@ const float RADIUS = 2;
 int main()
 {
    RenderWindow window(VideoMode(1280, 720), "SFML-Application",Style::None);
-   window.setFramerateLimit(60);
+   window.setFramerateLimit(40);
 
    // Initialize array and points
    float gap_x = (window.getSize().x-PADDING*2)/(MAX_VAL-1);
@@ -34,11 +40,8 @@ int main()
    shuffle(points.begin(), points.end(), rng);
 
    // Set positions of the points
-   for (int i = 0; i < MAX_VAL; i++) {
-      points[i].SetPos(PADDING + gap_x * i, window.getSize().y - PADDING - gap_y * points[i].GetValue()); 
-      points[i].Update();
-   }
    
+   Quicksort(points, points.begin(), points.end()-1, window);
    while (window.isOpen()) 
    {
       Event event;
@@ -48,11 +51,7 @@ int main()
          if (Keyboard::isKeyPressed(Keyboard::Escape)) window.close();
       }
       // Render
-      window.clear();
-      for (auto el : points){
-         window.draw(el.Return());
-      }
-      window.display();
+      RenderPoints(points, window);
    }
 
    return 0;
