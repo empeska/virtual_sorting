@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/visual_sorting.dir/src/main.cpp.o -o visual_sorting 
