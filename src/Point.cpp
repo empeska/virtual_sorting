@@ -4,6 +4,7 @@
 Point::Point()
 {
    this->radius = 5;
+   this->color = sf::Color::White;
    shape.setRadius(this->radius);
    shape.setOrigin(2,2);
    shape.setPosition(10,10);
@@ -11,6 +12,7 @@ Point::Point()
 Point::Point(float r)
 {
    this->radius = r;
+   this->color = sf::Color::White;
    shape.setRadius(this->radius);
    shape.setOrigin(2,2);
    shape.setPosition(10,10);
@@ -42,11 +44,15 @@ sf::Vector2f Point::GetPos(){
    return result;
 }
 void Point::Update(){
-   shape.setRadius(radius);
-   shape.setPosition(pos);
+   shape.setRadius(this->radius);
+   shape.setPosition(this->pos);
+   shape.setFillColor(this->color);
 }
 void Point::SetValue(int v){
    this->value = v;
+}
+void Point::SetColor(sf::Color c){
+   this->color = c;
 }
 int Point::GetValue(){
    return this->value;

@@ -15,7 +15,7 @@ using namespace std;
 
 // Global variables
 const int MIN_VAL = 1; 
-const int MAX_VAL = 200;
+const int MAX_VAL = 500;
 const float PADDING = 20;
 const float RADIUS = 2;
 
@@ -32,27 +32,25 @@ int main()
       points[i].SetValue(MIN_VAL + i);
       points[i].SetPos(PADDING, window.getSize().y-PADDING);
       points[i].SetRadius(RADIUS);
+      points[i].SetColor(Color::Magenta);
       points[i].Update();
    }
-
+   
    // Shuffle the points array
    auto rng = default_random_engine(); 
    shuffle(points.begin(), points.end(), rng);
-
+   
    // Set positions of the points
    
-   Quicksort(points, points.begin(), points.end()-1, window);
    while (window.isOpen()) 
    {
-      Event event;
-      while (window.pollEvent(event))
-      {
-         if (event.type == Event::Closed) window.close();
-         if (Keyboard::isKeyPressed(Keyboard::Escape)) window.close();
-      }
+      CheckForEvent(window);
       // Render
+      Quicksort(points, points.begin(), points.end()-1, window);
+      //BubbleSort(points, window);
       RenderPoints(points, window);
+      ResetColors(points);
    }
-
+   
    return 0;
 }

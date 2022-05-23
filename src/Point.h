@@ -6,6 +6,7 @@ class Point
 private:
    sf::CircleShape shape;
    sf::Vector2f pos;
+   sf::Color color;
    float radius;
    int value;
 public:
@@ -21,6 +22,7 @@ public:
    void         SetY(float y);
    void         SetPos(float x, float y);
    void         SetValue(int v);
+   void         SetColor(sf::Color color);
    void         Update();
    sf::CircleShape Return();
 };
