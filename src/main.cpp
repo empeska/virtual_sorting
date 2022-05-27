@@ -15,9 +15,9 @@ using namespace std;
 
 // Global variables
 const int MIN_VAL = 1; 
-const int MAX_VAL = 500;
+const int MAX_VAL = 100;
 const float PADDING = 20;
-const float RADIUS = 2;
+const float RADIUS = 4;
 
 int main()
 {
@@ -42,12 +42,12 @@ int main()
    
    // Set positions of the points
    
+   BubbleSort(points, window);
    while (window.isOpen()) 
    {
       CheckForEvent(window);
       // Render
-      Quicksort(points, points.begin(), points.end()-1, window);
-      //BubbleSort(points, window);
+      // Quicksort(points, points.begin(), points.end()-1, window);
       RenderPoints(points, window);
       ResetColors(points);
    }
