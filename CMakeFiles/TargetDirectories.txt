@@ -1,3 +1,3 @@
-/home/polando/projects/code/cpp/sfml/CMakeFiles/visual_sorting.dir
-/home/polando/projects/code/cpp/sfml/CMakeFiles/edit_cache.dir
-/home/polando/projects/code/cpp/sfml/CMakeFiles/rebuild_cache.dir
+/mnt/hdd2/doc/git/virtual_sorting/CMakeFiles/visual_sorting.dir
+/mnt/hdd2/doc/git/virtual_sorting/CMakeFiles/edit_cache.dir
+/mnt/hdd2/doc/git/virtual_sorting/CMakeFiles/rebuild_cache.dir

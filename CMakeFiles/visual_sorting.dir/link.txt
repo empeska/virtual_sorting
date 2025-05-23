@@ -1,1 +1,1 @@
-/usr/bin/c++ CMakeFiles/visual_sorting.dir/src/main.cpp.o -o visual_sorting 
+/usr/bin/g++ -Wl,--dependency-file=CMakeFiles/visual_sorting.dir/link.d CMakeFiles/visual_sorting.dir/src/main.cpp.o -o visual_sorting

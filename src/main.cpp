@@ -21,7 +21,7 @@ const float RADIUS = 4;
 
 int main()
 {
-   RenderWindow window(VideoMode(1280, 720), "SFML-Application",Style::None);
+   RenderWindow window(VideoMode({1280, 720}), "SFML-Application",Style::None);
    window.setFramerateLimit(40);
 
    // Initialize array and points

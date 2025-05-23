@@ -1,4 +1,5 @@
 file(REMOVE_RECURSE
+  "CMakeFiles/visual_sorting.dir/link.d"
   "CMakeFiles/visual_sorting.dir/src/main.cpp.o"
   "CMakeFiles/visual_sorting.dir/src/main.cpp.o.d"
   "visual_sorting"
